@@ -101,7 +101,8 @@ const mainEntityJsonLd = JSON.stringify({
       hasMap: "https://www.google.com/maps?cid=946393530713656690",
       geo: { "@type": "GeoCoordinates", latitude: 48.814545, longitude: 2.135884 },
       address: postalAddressJsonLd,
-      areaServed: businessAreaLocalities(client.business).map((name) => ({
+      // Viroflay : servie par une page locale dédiée, sans figurer dans le libellé du hero.
+      areaServed: [...businessAreaLocalities(client.business), "Viroflay"].map((name) => ({
         "@type": "City",
         name,
       })),

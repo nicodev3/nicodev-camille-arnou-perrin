@@ -57,6 +57,14 @@ function pathnameToMarkdownAsset(pathname) {
 /** @param {import('@cloudflare/workers-types').EventContext} context */
 export async function onRequest(context) {
   const { request, next, env } = context;
+
+  // Domaine canonique sans www : évite que Google indexe les deux variantes.
+  const requestUrl = new URL(request.url);
+  if (requestUrl.hostname.startsWith("www.")) {
+    requestUrl.hostname = requestUrl.hostname.slice("www.".length);
+    return Response.redirect(requestUrl.toString(), 301);
+  }
+
   const accept = request.headers.get("Accept") || "";
 
   if (!accept.includes("text/markdown")) {

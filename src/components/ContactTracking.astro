@@ -1,0 +1,54 @@
+---
+/**
+ * Clics sur les moyens de contact, comptés dans Umami sans donnée personnelle :
+ * `appel` (lien tel:), `email` (lien mailto:), `prise-rdv` (agenda en ligne),
+ * `clic-contact` (lien vers la page contact). Chaque événement porte l'emplacement
+ * du lien (data-component le plus proche) et la page. Les liens qui ont déjà un
+ * attribut data-umami-event restent comptés par Umami lui-même.
+ */
+interface Props {
+  /** Expression régulière (texte) des hôtes d'agenda en ligne, ex. "doctolib\.fr". */
+  bookingHosts?: string;
+  /** Compter aussi les liens internes vers /contact/. */
+  trackContactPage?: boolean;
+}
+
+const { bookingHosts = "", trackContactPage = false } = Astro.props;
+---
+
+<script is:inline define:vars={{ bookingHosts, trackContactPage }}>
+  (() => {
+    const booking = bookingHosts ? new RegExp(bookingHosts, "i") : null;
+    const onContactPage = /^\/contact\/?$/.test(location.pathname);
+
+    const eventFor = (link) => {
+      const href = link.getAttribute("href") || "";
+      // Les numéros d'urgence (15, 112, 3114…) ne sont jamais comptés.
+      if (href.startsWith("tel:")) return href.replace(/\D/g, "").length >= 9 ? "appel" : null;
+      if (href.startsWith("mailto:")) return "email";
+      if (booking && /^https?:/i.test(href) && booking.test(link.hostname)) return "prise-rdv";
+      if (
+        trackContactPage &&
+        !onContactPage &&
+        link.origin === location.origin &&
+        /^\/contact\/?$/.test(link.pathname)
+      ) {
+        return "clic-contact";
+      }
+      return null;
+    };
+
+    const onClick = (event) => {
+      if (event.type === "auxclick" && event.button !== 1) return;
+      const link = event.target instanceof Element ? event.target.closest("a[href]") : null;
+      if (!link || link.hasAttribute("data-umami-event")) return;
+      const name = eventFor(link);
+      if (!name) return;
+      const place = link.closest("[data-component]")?.getAttribute("data-component") ?? "autre";
+      window.umami?.track(name, { emplacement: place, page: location.pathname });
+    };
+
+    document.addEventListener("click", onClick);
+    document.addEventListener("auxclick", onClick);
+  })();
+</script>

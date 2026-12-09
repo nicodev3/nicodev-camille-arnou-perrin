@@ -1,6 +1,7 @@
 ---
 import { Users } from "@lucide/astro";
 import { client } from "../lib/client";
+import { SUPERVISION_PAGE_HREF } from "../lib/constants";
 
 interface Props {
   /** Niveau de titre selon le contexte d'insertion (page ou section d'accueil). */
@@ -43,18 +44,11 @@ const priceLabel =
           <strong>{priceLabel}</strong>
         </p>
       )}
-      {supervision.url && (
-        <p>
-          <a
-            href={supervision.url}
-            class="cta-secondary cta-secondary--sm"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            En savoir plus sur {name || "le groupe de supervision"}
-          </a>
-        </p>
-      )}
+      <p>
+        <a href={SUPERVISION_PAGE_HREF} class="cta-secondary cta-secondary--sm">
+          En savoir plus sur {name || "le groupe de supervision"}
+        </a>
+      </p>
     </section>
   )
 }

@@ -73,11 +73,10 @@
       "enabled": true,
       "name": "Le Cercle",
       "provider": "MenteNova",
-      "url": "https://maize-rambutan-927.notion.site/Le-Cercle-MenteNova-2cc540b31b6580218d4bff47479f8c81",
-      "description": "Le Cercle est un groupe de supervision animé dans le cadre de MenteNova. Il s'adresse aux professionnels de l'accompagnement et de la santé mentale qui souhaitent un espace régulier pour déposer des situations cliniques, analyser leur pratique et prendre du recul, dans un cadre confidentiel et bienveillant.",
-      "schedule": "Premier groupe : le lundi de 20h à 21h. Un second groupe ouvrira prochainement (jour et horaire à définir).",
-      "price": 59,
-      "priceNote": "par mois, pour 2 séances d'1h"
+      "description": "Le Cercle est un groupe de supervision animé dans le cadre de MenteNova. Il s'adresse aux psychologues et professionnel·les de la santé mentale installé·es depuis moins de 5 ans qui souhaitent un espace régulier pour déposer des situations cliniques, penser leur pratique et prendre du recul, dans un cadre confidentiel et bienveillant.",
+      "schedule": "Nouveau groupe de janvier à juin 2027 : une séance de 2h par mois, en visio, en groupe fermé de 4 personnes.",
+      "price": 69,
+      "priceNote": "par mois et par personne, pour une séance de 2h"
     },
     "project": {
       "enabled": true,
@@ -256,7 +255,7 @@
         "value": ""
       }
     },
-    "hoursNote": "D’autres créneaux de consultations, en visio, peuvent être organisés les autres jours, sur demande.\nGroupe de supervision Le Cercle : le lundi de 20h à 21h. Un second groupe ouvrira prochainement (jour et horaire à définir).",
+    "hoursNote": "D’autres créneaux de consultations, en visio, peuvent être organisés les autres jours, sur demande.\nGroupe de supervision Le Cercle : nouveau groupe de janvier à juin 2027, une séance de 2h par mois en visio.",
     "bookingUrl": "https://mentenova.fr/fr",
     "accessNote": "VIA SANA - RIVE-DROITE\nCentre Via Sana Rive Droite\n\n3 Rue du Maréchal de Lattre de Tassigny, 78150 Le Chesnay-Rocquencourt\nMoyens de transport\nBus - De Bange (lignes A et H)\nBus - Jean Houdon (ligne G)\nBus - Général Mangin (ligne G)\n\nInformations pratiques\n1er étage sans ascenseur",
     "channels": {

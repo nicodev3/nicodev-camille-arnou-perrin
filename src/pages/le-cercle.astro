@@ -1,0 +1,116 @@
+---
+/**
+ * Présentation du groupe de supervision Le Cercle (remplace l'ancienne page Notion).
+ * Hors menu principal : la page s'adresse aux professionnels, pas aux patients.
+ * Elle est reliée depuis l'accueil (« Ce que je propose »), les tarifs et le pied de page.
+ */
+import { CalendarDays, CalendarRange, Clock, Mail, Users, Wallet } from "@lucide/astro";
+import StandardPageLayout from "../layouts/StandardPageLayout.astro";
+import { client } from "../lib/client";
+
+const supervision = client.practice.supervision;
+const provider = supervision.provider?.trim() || "MenteNova";
+const email = client.business.email;
+const priceLabel = supervision.price === undefined ? "" : `${supervision.price} €`;
+const CALENDLY_HREF =
+  "https://calendly.com/le-cercle-mentenova/decouvrir-le-cercle-mentenova-echange-15-min";
+---
+
+<StandardPageLayout
+  title="Le Cercle : supervision en groupe"
+  seoTitle="Supervision en groupe pour jeunes psychologues"
+  description={`Le Cercle ${provider} : un groupe de supervision en visio pour psychologues et professionnel·les de la santé mentale installé·es depuis moins de 5 ans. 4 personnes, 2h par mois.`}
+  intro="Un groupe de supervision pour penser sa clinique à plusieurs, pensé pour les psychologues et professionnel·les de la santé mentale installé·es depuis moins de 5 ans."
+>
+  <article class="content-rich" data-component="content.supervision-page">
+    <p>
+      Exercer en santé mentale, c'est porter beaucoup de choses, souvent seul·e : des situations qui
+      nous restent en tête après la séance, des doutes sur notre place, des mouvements
+      contre-transférentiels qu'on n'arrive pas toujours à nommer. La supervision donne un lieu pour
+      déposer tout ça et le remettre au travail.
+    </p>
+    <p>
+      J'ai créé Le Cercle {provider} pour ne pas rester seul·e avec sa pratique : un espace de
+      réflexion et de partage entre professionnel·les de la santé mentale. Je tiens le cadre et
+      j'accompagne la réflexion ; c'est le groupe qui fait vivre l'élaboration.
+    </p>
+
+    <h2>Le nouveau groupe</h2>
+    <dl class="supervision-facts" data-component="supervision.facts">
+      <div>
+        <dt>
+          <CalendarRange class="size-4 shrink-0" size={16} aria-hidden="true" />
+          Période
+        </dt>
+        <dd>Janvier à juin 2027</dd>
+        <dd class="note">6 séances</dd>
+      </div>
+      <div>
+        <dt>
+          <Clock class="size-4 shrink-0" size={16} aria-hidden="true" />
+          Rythme
+        </dt>
+        <dd>2h par mois</dd>
+        <dd class="note">Une séance mensuelle, en visio</dd>
+      </div>
+      <div>
+        <dt>
+          <Users class="size-4 shrink-0" size={16} aria-hidden="true" />
+          Groupe
+        </dt>
+        <dd>4 personnes</dd>
+        <dd class="note">Groupe fermé : les mêmes participants à chaque séance</dd>
+      </div>
+      {
+        priceLabel && (
+          <div data-component="supervision.facts-price">
+            <dt>
+              <Wallet class="size-4 shrink-0" size={16} aria-hidden="true" />
+              Tarif
+            </dt>
+            <dd>{priceLabel}</dd>
+            <dd class="note">Par mois et par personne</dd>
+          </div>
+        )
+      }
+    </dl>
+
+    <h2>Pour qui ?</h2>
+    <p>
+      Ce groupe s'adresse aux psychologues, psychothérapeutes et autres professionnel·les de la
+      santé mentale, en libéral, en institution ou les deux. Il convient à celles et ceux qui :
+    </p>
+    <ul>
+      <li>débutent ou se sont installé·es récemment (depuis moins de 5 ans) ;</li>
+      <li>se sentent isolé·es dans leur pratique ;</li>
+      <li>ont besoin d'un regard tiers sur des situations qui les mettent en difficulté ;</li>
+      <li>cherchent un cadre régulier pour garder une pratique vivante et réfléchie.</li>
+    </ul>
+    <p>
+      Ce qui vous rassemble n'est pas votre lieu d'exercice, mais le désir de penser votre pratique.
+    </p>
+
+    <h2>Rejoindre le groupe</h2>
+    <p>
+      Pour vous inscrire ou poser vos questions, écrivez-moi. Vous pouvez aussi réserver un échange
+      de 15 minutes : je vous présente le cadre et l'esprit du Cercle, pour voir ensemble si cela
+      vous correspond.
+    </p>
+    <p class="flex flex-wrap gap-3" data-component="supervision.page-cta">
+      <a href={`mailto:${email}?subject=Le%20Cercle`} class="cta-primary">
+        <Mail class="size-4 shrink-0" size={16} aria-hidden="true" />
+        M'écrire
+      </a>
+      <a
+        href={CALENDLY_HREF}
+        class="cta-secondary"
+        target="_blank"
+        rel="noopener noreferrer"
+        data-umami-event="cercle-echange-15-min"
+      >
+        <CalendarDays class="size-4 shrink-0" size={16} aria-hidden="true" />
+        Réserver un échange de 15 min
+      </a>
+    </p>
+  </article>
+</StandardPageLayout>

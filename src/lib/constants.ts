@@ -26,3 +26,6 @@ export const SITE_BOOKING_PRIMARY_LABEL = "Prendre rendez-vous";
 export const SITE_BOOKING_PRIMARY_HREF = "https://www.doctolib.fr/";
 export const SITE_BOOKING_SECONDARY_LABEL = "Me contacter";
 export const SITE_BOOKING_SECONDARY_HREF = "/contact/";
+
+/** Page de présentation du groupe de supervision (src/pages/le-cercle.astro). */
+export const SUPERVISION_PAGE_HREF = "/le-cercle/";

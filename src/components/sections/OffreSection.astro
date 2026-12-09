@@ -1,6 +1,7 @@
 ---
 import { CalendarDays, ExternalLink, Sparkles, Users } from "@lucide/astro";
 import { client } from "../../lib/client";
+import { SUPERVISION_PAGE_HREF } from "../../lib/constants";
 import { heroConsultationTaglineAfterPour } from "../../lib/client/heroConsultationTagline";
 import { professionHeroConsultationPrefix } from "../../lib/client/professionCopy.ts";
 import {
@@ -72,18 +73,8 @@ const projectSummary = project.summary?.trim() || project.description?.trim() ||
             </p>
           )}
           <p class="offer-links">
-            {supervision.url && (
-              <a
-                href={supervision.url}
-                class="cta-secondary cta-secondary--sm"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                En savoir plus
-              </a>
-            )}
-            <a href="/tarifs/" class="offer-link">
-              Voir les tarifs
+            <a href={SUPERVISION_PAGE_HREF} class="cta-secondary cta-secondary--sm">
+              Découvrir {supervision.name || "le groupe"}
             </a>
           </p>
         </li>
